@@ -50,7 +50,7 @@ To install it somewhere (for example, into a custom prefix):
 
 You can run prepair from the command-line or through our [QGIS plug-in](https://github.com/tudelft-gist/prepair-qgis), which you can get from the official QGIS repository. 
 
-A [WKT](http://en.wikipedia.org/wiki/Well-known_text) or a path to a dataset (geopackage, geojson or shapefile for instance) is read as input, and a WKT or a path to a dataset is given as output:
+A [WKT](http://en.wikipedia.org/wiki/Well-known_text) or a path to a dataset (GeoPackage, GeoParquet, GeoJSON or shapefile for instance) is read as input, and a WKT or a path to a dataset is given as output:
 
     $ ./prepair -w 'POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))'  
     MULTIPOLYGON (((0 0,5 5,0 10,0 0)),((5 5,10 0,10 10,5 5)))
@@ -58,8 +58,15 @@ A [WKT](http://en.wikipedia.org/wiki/Well-known_text) or a path to a dataset (ge
     $ ./prepair -w 'POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))' -o myfile.gpkg
     Writing GPKG file myfile.gpkg...
     
+    $ ./prepair -w 'POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))' -o myfile.parquet
+    Writing Parquet file myfile.parquet...
+    
     $ ./prepair -w 'POLYGON((0 0 0, 0 10 5, 10 0 10, 10 10 15, 0 0 0))'
     MULTIPOLYGON (((0 0,5 5,0 10,0 0)),((5 5,10 0,10 10,5 5)))
+
+GeoParquet output needs GDAL built with its Parquet driver. On conda-forge this
+is provided by the `libgdal-arrow-parquet` package, which the `prepair` package
+installs automatically.
 
 ## Examples of invalid input you can try
 

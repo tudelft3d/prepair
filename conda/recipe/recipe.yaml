@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.0.2"
+  version: "3.0.3"
 
 package:
   name: prepair
@@ -26,13 +26,23 @@ requirements:
     - gmp
     - libboost-devel
     - libgdal-core
+  run:
+    - libgdal-arrow-parquet
 
 tests:
   - script:
-      - prepair --help
-      - prepair -w "POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))"
-      - prepair -w "POLYGON((0 0 0, 0 10 5, 10 0 10, 10 10 15, 0 0 0))"
-      - prepair -w "POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))" -o test.gpkg
+      content:
+        - prepair --help
+        - prepair -w "POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))"
+        - prepair -w "POLYGON((0 0 0, 0 10 5, 10 0 10, 10 10 15, 0 0 0))"
+        - prepair -w "POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))" -o test.gpkg
+        - if: unix
+          then: export GDAL_DRIVER_PATH=$PREFIX/lib/gdalplugins
+        - if: win
+          then: set GDAL_DRIVER_PATH=%LIBRARY_PREFIX%\lib\gdalplugins
+        - prepair -w "POLYGON((0 0, 0 10, 10 0, 10 10, 0 0))" -o test.parquet
+        - prepair -i test.parquet -o from_parquet.gpkg
+        - ogrinfo -so -al test.parquet
 
 about:
   homepage: https://github.com/tudelft3d/prepair
