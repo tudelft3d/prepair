@@ -15,7 +15,7 @@ jobs:
         include:
           - os: ubuntu-latest
             compiler: gxx_linux-64
-          - os: macos-14
+          - os: macos-15
             compiler: clangxx_osx-arm64
           - os: windows-latest
             compiler: ""
@@ -82,7 +82,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-14
+          - macos-15
           - windows-latest
 
     steps:
